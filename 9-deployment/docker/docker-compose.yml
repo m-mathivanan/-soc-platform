@@ -1,0 +1,168 @@
+version: "3.8"
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  SOC Platform — Docker Compose
+#  Services: Elasticsearch, Logstash, Kibana, Filebeat, SOC Python services
+# ─────────────────────────────────────────────────────────────────────────────
+
+x-env-defaults: &env-defaults
+  ELASTICSEARCH_HOST: elasticsearch
+  ELASTICSEARCH_PORT: "9200"
+  ELASTICSEARCH_USER: elastic
+  ELASTICSEARCH_PASSWORD: ${ELASTICSEARCH_PASSWORD:-changeme}
+
+services:
+
+  # ──────────────────────────────────────────
+  #  Elasticsearch
+  # ──────────────────────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: soc-elasticsearch
+    environment:
+      - node.name=es01
+      - cluster.name=soc-cluster
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=${ELASTICSEARCH_PASSWORD:-changeme}
+      - bootstrap.memory_lock=true
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false     # disabled for lab env
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - soc-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:${ELASTICSEARCH_PASSWORD:-changeme} http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\"\\|\"status\":\"yellow\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+  # ──────────────────────────────────────────
+  #  Kibana
+  # ──────────────────────────────────────────
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.12.0
+    container_name: soc-kibana
+    environment:
+      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+      ELASTICSEARCH_USERNAME: elastic
+      ELASTICSEARCH_PASSWORD: ${ELASTICSEARCH_PASSWORD:-changeme}
+      SERVER_NAME: kibana
+      XPACK_SECURITY_ENABLED: "true"
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: "abc123abc123abc123abc123abc12345"
+    ports:
+      - "5601:5601"
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  # ──────────────────────────────────────────
+  #  Logstash
+  # ──────────────────────────────────────────
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.12.0
+    container_name: soc-logstash
+    environment:
+      <<: *env-defaults
+      "LS_JAVA_OPTS": "-Xms512m -Xmx512m"
+    volumes:
+      - ../../1-log-collection/logstash/pipeline.conf:/usr/share/logstash/pipeline/pipeline.conf:ro
+      - logstash-data:/usr/share/logstash/data
+    ports:
+      - "5044:5044"   # Beats
+      - "5514:5514"   # Syslog
+      - "5000:5000"   # TCP JSON
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # ──────────────────────────────────────────
+  #  Filebeat
+  # ──────────────────────────────────────────
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.12.0
+    container_name: soc-filebeat
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ../../1-log-collection/filebeat/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/log:/var/log:ro
+      - /var/lib/docker/containers:/var/lib/docker/containers:ro
+    networks:
+      - soc-net
+    depends_on:
+      - logstash
+
+  # ──────────────────────────────────────────
+  #  SOC Detection Engine
+  # ──────────────────────────────────────────
+  soc-detection:
+    build:
+      context: ../..
+      dockerfile: 9-deployment/docker/Dockerfile.soc
+    container_name: soc-detection-engine
+    command: ["python3", "3-detection/detection_engine.py"]
+    environment:
+      <<: *env-defaults
+      VIRUSTOTAL_API_KEY: ${VIRUSTOTAL_API_KEY:-}
+      ABUSEIPDB_API_KEY:  ${ABUSEIPDB_API_KEY:-}
+      SLACK_WEBHOOK_URL:  ${SLACK_WEBHOOK_URL:-}
+      SMTP_HOST:          ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_USER:          ${SMTP_USER:-}
+      SMTP_PASSWORD:      ${SMTP_PASSWORD:-}
+      ALERT_RECIPIENT:    ${ALERT_RECIPIENT:-}
+      SOAR_DRY_RUN:       "true"   # set to false in production
+    volumes:
+      - /var/log:/var/log
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ──────────────────────────────────────────
+  #  Log Generator (for demo / testing)
+  # ──────────────────────────────────────────
+  soc-log-gen:
+    build:
+      context: ../..
+      dockerfile: 9-deployment/docker/Dockerfile.soc
+    container_name: soc-log-generator
+    command: ["python3", "1-log-collection/scripts/log_generator.py", "--mode", "all"]
+    volumes:
+      - /var/log/soc-sim:/var/log/soc-sim
+    networks:
+      - soc-net
+    profiles:
+      - demo   # only start with: docker-compose --profile demo up
+
+# ──────────────────────────────────────────
+#  Volumes
+# ──────────────────────────────────────────
+volumes:
+  es-data:
+  logstash-data:
+
+# ──────────────────────────────────────────
+#  Networks
+# ──────────────────────────────────────────
+networks:
+  soc-net:
+    driver: bridge

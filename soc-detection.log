@@ -1,0 +1,1290 @@
+2026-04-16 14:38:15,697 [INFO] soc.detection — [TEST] Running detection engine with mock Elasticsearch.
+2026-04-16 14:40:32,041 [INFO] soc.detection — Detection engine started — polling every 30s.
+2026-04-16 14:40:32,041 [INFO] soc.detection — Running detection rules...
+2026-04-16 14:40:36,126 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.073s]
+2026-04-16 14:40:36,127 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2026-04-16 14:40:36,128 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E7F2E40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E7F2E40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:40:40,236 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.092s]
+2026-04-16 14:40:40,237 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2026-04-16 14:40:40,238 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E6734D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E6734D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:40:40,242 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:40:44,353 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.110s]
+2026-04-16 14:40:44,353 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2026-04-16 14:40:44,354 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E6739D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E6739D0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:40:44,361 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:40:48,393 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.032s]
+2026-04-16 14:40:48,394 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2026-04-16 14:40:48,395 [WARNING] soc.detection — Elasticsearch query failed: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E7F2E40>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it))
+2026-04-16 14:40:48,396 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:40:52,475 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-network-*/_search [status:N/A duration:4.078s]
+2026-04-16 14:40:52,475 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 5 times in a row, putting on 16 second timeout
+2026-04-16 14:40:52,476 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E5EF230>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E5EF230>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:40:56,532 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-network-*/_search [status:N/A duration:4.052s]
+2026-04-16 14:40:56,533 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 6 times in a row, putting on 30 second timeout
+2026-04-16 14:40:56,533 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E636F90>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E636F90>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:40:56,538 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:00,559 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-network-*/_search [status:N/A duration:4.020s]
+2026-04-16 14:41:00,559 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 7 times in a row, putting on 30 second timeout
+2026-04-16 14:41:00,560 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77D260>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77D260>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:04,663 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-network-*/_search [status:N/A duration:4.098s]
+2026-04-16 14:41:04,663 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 8 times in a row, putting on 30 second timeout
+2026-04-16 14:41:04,663 [WARNING] soc.detection — Elasticsearch query failed: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E5EF230>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it))
+2026-04-16 14:41:08,738 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-endpoint-*/_search [status:N/A duration:4.074s]
+2026-04-16 14:41:08,739 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 9 times in a row, putting on 30 second timeout
+2026-04-16 14:41:08,740 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77E470>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77E470>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:08,750 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:12,813 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-endpoint-*/_search [status:N/A duration:4.062s]
+2026-04-16 14:41:12,813 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 10 times in a row, putting on 30 second timeout
+2026-04-16 14:41:12,814 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77DD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77DD00>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:16,880 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-endpoint-*/_search [status:N/A duration:4.059s]
+2026-04-16 14:41:16,881 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 11 times in a row, putting on 30 second timeout
+2026-04-16 14:41:16,882 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77E690>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77E690>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:20,959 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-endpoint-*/_search [status:N/A duration:4.067s]
+2026-04-16 14:41:20,961 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 12 times in a row, putting on 30 second timeout
+2026-04-16 14:41:20,962 [WARNING] soc.detection — Elasticsearch query failed: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77E470>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it))
+2026-04-16 14:41:25,011 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.048s]
+2026-04-16 14:41:25,011 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 13 times in a row, putting on 30 second timeout
+2026-04-16 14:41:25,012 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77E7A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77E7A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:29,088 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.072s]
+2026-04-16 14:41:29,089 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 14 times in a row, putting on 30 second timeout
+2026-04-16 14:41:29,089 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77ECF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77ECF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:29,092 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:33,131 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.038s]
+2026-04-16 14:41:33,132 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 15 times in a row, putting on 30 second timeout
+2026-04-16 14:41:33,133 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77F460>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77F460>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:33,142 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:37,204 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-auth-*/_search [status:N/A duration:4.062s]
+2026-04-16 14:41:37,206 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 16 times in a row, putting on 30 second timeout
+2026-04-16 14:41:37,207 [WARNING] soc.detection — Elasticsearch query failed: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77E7A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it))
+2026-04-16 14:41:37,208 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:41,270 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-web-*/_search [status:N/A duration:4.062s]
+2026-04-16 14:41:41,271 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 17 times in a row, putting on 30 second timeout
+2026-04-16 14:41:41,272 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77F790>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77F790>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:41,286 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:45,334 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-web-*/_search [status:N/A duration:4.048s]
+2026-04-16 14:41:45,336 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 18 times in a row, putting on 30 second timeout
+2026-04-16 14:41:45,336 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77F350>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77F350>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:45,345 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:49,416 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-web-*/_search [status:N/A duration:4.070s]
+2026-04-16 14:41:49,417 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 19 times in a row, putting on 30 second timeout
+2026-04-16 14:41:49,418 [WARNING] elastic_transport.transport — Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 203, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 85, in create_connection
+    raise err
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\connection.py", line 73, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+        method,
+    ...<4 lines>...
+        **kw,  # type: ignore[arg-type]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 844, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\retry.py", line 445, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 790, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connectionpool.py", line 496, in _make_request
+    conn.request(
+    ~~~~~~~~~~~~^
+        method,
+        ^^^^^^^
+    ...<6 lines>...
+        enforce_content_length=enforce_content_length,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 395, in request
+    self.endheaders()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1353, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1113, in _send_output
+    self.send(msg)
+    ~~~~~~~~~^^^^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1057, in send
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 243, in connect
+    self.sock = self._new_conn()
+                ~~~~~~~~~~~~~~^^
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\urllib3\connection.py", line 218, in _new_conn
+    raise NewConnectionError(
+        self, f"Failed to establish a new connection: {e}"
+    ) from e
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPConnection object at 0x000002C92E77FDF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_transport.py", line 342, in perform_request
+    resp = node.perform_request(
+        method,
+    ...<3 lines>...
+        request_timeout=request_timeout,
+    )
+  File "C:\Users\mmath\AppData\Local\Programs\Python\Python313\Lib\site-packages\elastic_transport\_node\_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77FDF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it)
+2026-04-16 14:41:49,439 [INFO] elastic_transport.node_pool — Resurrected node <Urllib3HttpNode(http://localhost:9200)> (force=False)
+2026-04-16 14:41:53,488 [INFO] elastic_transport.transport — POST http://localhost:9200/soc-logs-web-*/_search [status:N/A duration:4.049s]
+2026-04-16 14:41:53,489 [WARNING] elastic_transport.node_pool — Node <Urllib3HttpNode(http://localhost:9200)> has failed for 20 times in a row, putting on 30 second timeout
+2026-04-16 14:41:53,490 [WARNING] soc.detection — Elasticsearch query failed: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(<urllib3.connection.HTTPConnection object at 0x000002C92E77F790>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it))
+2026-04-16 14:41:53,491 [INFO] soc.detection — Detection run complete: 0 new alerts.

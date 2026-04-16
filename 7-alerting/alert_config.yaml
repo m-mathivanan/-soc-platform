@@ -1,0 +1,86 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  SOC Alert Configuration
+#  Controls which channels receive which alert types and severities.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# ── Global Settings ──────────────────────────────────────────────────────────
+global:
+  # Cooldown: suppress repeated alerts for same src_ip within this window
+  dedup_window_minutes: 30
+  # Business hours (UTC): suppress non-critical after-hours emails
+  business_hours_start: 6
+  business_hours_end: 22
+  timezone: UTC
+
+# ── Routing Rules ────────────────────────────────────────────────────────────
+# Each rule maps alert_type + severity → channels
+routing:
+  - alert_types: ["BRUTE_FORCE", "UNAUTHORIZED_ACCESS"]
+    severities: ["critical", "high"]
+    channels: [email, slack, sms]
+    priority: P1
+
+  - alert_types: ["MALWARE"]
+    severities: ["critical"]
+    channels: [email, slack, sms]
+    priority: P1
+    pager_duty: true   # integrate PagerDuty in production
+
+  - alert_types: ["PORT_SCAN", "WEB_ATTACK"]
+    severities: ["high", "medium"]
+    channels: [email, slack]
+    priority: P2
+
+  - alert_types: ["*"]
+    severities: ["low"]
+    channels: [slack]
+    priority: P3
+
+# ── Email Configuration ──────────────────────────────────────────────────────
+email:
+  enabled: true
+  smtp_host: smtp.gmail.com
+  smtp_port: 587
+  use_tls: true
+  # recipient groups by priority
+  recipients:
+    P1: ["soc-oncall@company.com", "security-manager@company.com"]
+    P2: ["soc-team@company.com"]
+    P3: ["soc-team@company.com"]
+  subject_prefix: "[SOC]"
+  max_per_hour: 50
+
+# ── Slack Configuration ──────────────────────────────────────────────────────
+slack:
+  enabled: true
+  channels:
+    P1: "#soc-critical"
+    P2: "#soc-alerts"
+    P3: "#soc-low-noise"
+  mention_on_critical: "@channel"
+  max_per_hour: 200
+
+# ── SMS / Twilio Configuration ───────────────────────────────────────────────
+sms:
+  enabled: false   # set true when Twilio is configured
+  severities: ["critical"]   # SMS only for critical
+  recipients:
+    - name: "On-Call Analyst"
+      number: "+1234567890"
+  max_per_hour: 10
+
+# ── Webhook (generic) ────────────────────────────────────────────────────────
+webhook:
+  enabled: false
+  url: https://your-siem-webhook.example.com/alerts
+  method: POST
+  headers:
+    Authorization: "Bearer your-token"
+    Content-Type: "application/json"
+
+# ── Alert Enrichment ─────────────────────────────────────────────────────────
+enrichment:
+  # Automatically query threat intel for every HIGH+ alert
+  auto_enrich_ips: true
+  enrich_severities: ["critical", "high"]
+  include_in_alert: true   # add enrichment data to email/Slack body

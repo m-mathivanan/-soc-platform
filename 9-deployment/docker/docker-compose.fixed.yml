@@ -1,0 +1,142 @@
+version: "3.8"
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  SOC Platform — Docker Compose (FIXED)
+#  Services: Elasticsearch, Logstash, Kibana, Filebeat, SOC Python services
+# ─────────────────────────────────────────────────────────────────────────────
+
+x-env-defaults: &env-defaults
+  ELASTICSEARCH_HOST: elasticsearch
+  ELASTICSEARCH_PORT: "9200"
+  ELASTICSEARCH_USER: elastic
+  ELASTICSEARCH_PASSWORD: rj9kQe3MRCBEdv*=heL1
+
+services:
+
+  # ──────────────────────────────────────────
+  #  Elasticsearch
+  # ──────────────────────────────────────────
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.12.0
+    container_name: soc-elasticsearch
+    environment:
+      - node.name=es01
+      - cluster.name=soc-cluster
+      - discovery.type=single-node
+      - ELASTIC_PASSWORD=rj9kQe3MRCBEdv*=heL1
+      - bootstrap.memory_lock=true
+      - xpack.security.enabled=true
+      - xpack.security.http.ssl.enabled=false
+      - "ES_JAVA_OPTS=-Xms1g -Xmx1g"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"
+    networks:
+      - soc-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s -u elastic:rj9kQe3MRCBEdv*=heL1 http://localhost:9200/_cluster/health | grep -q '\"status\":\"green\"\\|\"status\":\"yellow\"'"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+  # ──────────────────────────────────────────
+  #  Kibana
+  # ──────────────────────────────────────────
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.12.0
+    container_name: soc-kibana
+    environment:
+      ELASTICSEARCH_HOSTS: "http://elasticsearch:9200"
+      ELASTICSEARCH_USERNAME: kibana_system
+      ELASTICSEARCH_PASSWORD: ZQK3SWSYF_oGfz5Ef9dG
+      SERVER_NAME: kibana
+      XPACK_SECURITY_ENABLED: "true"
+      XPACK_ENCRYPTEDSAVEDOBJECTS_ENCRYPTIONKEY: "abc123abc123abc123abc123abc12345"
+    ports:
+      - "5601:5601"
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s http://localhost:5601/api/status | grep -q '\"level\":\"available\"'"]
+      interval: 30s
+      timeout: 15s
+      retries: 10
+
+  # ──────────────────────────────────────────
+  #  Logstash
+  # ──────────────────────────────────────────
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.12.0
+    container_name: soc-logstash
+    environment:
+      <<: *env-defaults
+      "LS_JAVA_OPTS": "-Xms512m -Xmx512m"
+    volumes:
+      - ./pipeline.conf:/usr/share/logstash/pipeline/pipeline.conf:ro
+    ports:
+      - "5044:5044"
+      - "5514:5514"
+      - "5000:5000"
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+
+  # ──────────────────────────────────────────
+  #  Filebeat
+  # ──────────────────────────────────────────
+  filebeat:
+    image: docker.elastic.co/beats/filebeat:8.12.0
+    container_name: soc-filebeat
+    user: root
+    command: ["filebeat", "-e", "--strict.perms=false"]
+    volumes:
+      - ./filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - /var/log:/var/log:ro
+    networks:
+      - soc-net
+    depends_on:
+      - logstash
+
+  # ──────────────────────────────────────────
+  #  SOC Detection Engine
+  # ──────────────────────────────────────────
+  soc-detection:
+    build:
+      context: ../..
+      dockerfile: 9-deployment/docker/Dockerfile.soc
+    container_name: soc-detection-engine
+    command: ["python3", "3-detection/detection_engine.py"]
+    environment:
+      <<: *env-defaults
+      SOAR_DRY_RUN: "true"
+    volumes:
+      - /var/log:/var/log
+    networks:
+      - soc-net
+    depends_on:
+      elasticsearch:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ──────────────────────────────────────────
+#  Volumes
+# ──────────────────────────────────────────
+volumes:
+  es-data:
+
+# ──────────────────────────────────────────
+#  Networks
+# ──────────────────────────────────────────
+networks:
+  soc-net:
+    driver: bridge

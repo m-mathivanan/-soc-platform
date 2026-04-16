@@ -1,0 +1,88 @@
+# ─────────────────────────────────────
+#  Filebeat Configuration — SOC Platform
+#  Ships logs from various sources to Logstash
+# ─────────────────────────────────────
+
+filebeat.inputs:
+
+  # ── System Authentication Logs ──
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/auth.log          # Ubuntu/Debian
+      - /var/log/secure            # CentOS/RHEL
+    fields:
+      log_type: auth
+      source_os: linux
+    fields_under_root: true
+    multiline.pattern: '^\s'
+    multiline.negate: false
+    multiline.match: after
+
+  # ── Syslog ──
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/syslog
+      - /var/log/messages
+    fields:
+      log_type: syslog
+    fields_under_root: true
+
+  # ── Application Logs ──
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+      - /var/log/nginx/error.log
+      - /var/log/apache2/*.log
+    fields:
+      log_type: web
+    fields_under_root: true
+
+  # ── Custom SOC Simulation Logs ──
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/soc-sim/*.log
+    fields:
+      log_type: simulation
+    fields_under_root: true
+
+  # ── Windows Event Logs (if on Windows) ──
+  - type: winlog
+    event_logs:
+      - name: Security
+        event_id: 4624, 4625, 4648, 4672, 4720, 4726
+      - name: System
+      - name: Application
+
+# ── Processors ──
+processors:
+  - add_host_metadata:
+      when.not.contains.tags: forwarded
+  - add_docker_metadata: ~
+  - add_cloud_metadata: ~
+  - decode_json_fields:
+      fields: ["message"]
+      target: "json"
+      overwrite_keys: true
+      add_error_key: true
+
+# ── Output: Logstash ──
+output.logstash:
+  hosts: ["logstash:5044"]
+  ssl.enabled: false
+  # ssl.certificate_authorities: ["/etc/filebeat/ca.crt"]   # enable in prod
+
+# ── Logging ──
+logging.level: info
+logging.to_files: true
+logging.files:
+  path: /var/log/filebeat
+  name: filebeat
+  keepfiles: 7
+  permissions: 0644
+
+# ── Monitoring ──
+monitoring.enabled: false

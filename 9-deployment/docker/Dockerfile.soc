@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+LABEL maintainer="SOC Platform"
+LABEL description="Security Operations Center — Python Services"
+
+WORKDIR /app
+
+# System deps
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    iptables \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python deps
+COPY 9-deployment/docker/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# Copy all source
+COPY . /app/
+
+# Create log directory
+RUN mkdir -p /var/log/soc-sim
+
+ENV PYTHONUNBUFFERED=1
+ENV PYTHONPATH=/app
+
+CMD ["python3", "3-detection/detection_engine.py"]

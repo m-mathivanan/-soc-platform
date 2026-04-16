@@ -1,0 +1,127 @@
+{
+  "description": "SOC Platform — Main Security Dashboard",
+  "title": "SOC Overview Dashboard",
+  "hits": 0,
+  "timeRestore": true,
+  "timeTo": "now",
+  "timeFrom": "now-24h",
+  "refreshInterval": {
+    "pause": false,
+    "value": 30000
+  },
+  "panelsJSON": [
+    {
+      "panelIndex": "1",
+      "gridData": { "x": 0, "y": 0, "w": 8, "h": 4 },
+      "type": "visualization",
+      "title": "Failed Login Attempts (24h)",
+      "embeddableConfig": {
+        "vis": {
+          "type": "metric",
+          "aggs": [
+            {
+              "id": "1",
+              "type": "count",
+              "schema": "metric",
+              "params": {}
+            }
+          ],
+          "params": {
+            "addTooltip": true,
+            "addLegend": false,
+            "type": "metric",
+            "metric": { "percentageMode": false, "useRanges": false, "colorSchema": "Red to Green" }
+          }
+        },
+        "savedSearchId": "failed-logins-search"
+      }
+    },
+    {
+      "panelIndex": "2",
+      "gridData": { "x": 8, "y": 0, "w": 8, "h": 4 },
+      "type": "visualization",
+      "title": "Active Alerts by Severity",
+      "embeddableConfig": {
+        "vis": {
+          "type": "pie",
+          "aggs": [
+            { "id": "1", "type": "count", "schema": "metric" },
+            { "id": "2", "type": "terms", "schema": "segment",
+              "params": { "field": "severity", "size": 5 } }
+          ]
+        }
+      }
+    },
+    {
+      "panelIndex": "3",
+      "gridData": { "x": 16, "y": 0, "w": 8, "h": 4 },
+      "type": "visualization",
+      "title": "Top Suspicious IPs",
+      "embeddableConfig": {
+        "vis": {
+          "type": "table",
+          "aggs": [
+            { "id": "1", "type": "count", "schema": "metric" },
+            { "id": "2", "type": "terms", "schema": "bucket",
+              "params": { "field": "src_ip", "size": 10 } }
+          ]
+        }
+      }
+    },
+    {
+      "panelIndex": "4",
+      "gridData": { "x": 0, "y": 4, "w": 24, "h": 6 },
+      "type": "visualization",
+      "title": "Security Events Over Time",
+      "embeddableConfig": {
+        "vis": {
+          "type": "histogram",
+          "aggs": [
+            { "id": "1", "type": "count", "schema": "metric" },
+            { "id": "2", "type": "date_histogram", "schema": "segment",
+              "params": { "field": "@timestamp", "interval": "auto" } },
+            { "id": "3", "type": "terms", "schema": "group",
+              "params": { "field": "alert_type", "size": 5 } }
+          ]
+        }
+      }
+    },
+    {
+      "panelIndex": "5",
+      "gridData": { "x": 0, "y": 10, "w": 12, "h": 8 },
+      "type": "visualization",
+      "title": "GeoIP — Attack Origins",
+      "embeddableConfig": {
+        "vis": {
+          "type": "region_map",
+          "aggs": [
+            { "id": "1", "type": "count", "schema": "metric" },
+            { "id": "2", "type": "terms", "schema": "segment",
+              "params": { "field": "geoip.country_iso_code", "size": 50 } }
+          ]
+        }
+      }
+    },
+    {
+      "panelIndex": "6",
+      "gridData": { "x": 12, "y": 10, "w": 12, "h": 8 },
+      "type": "visualization",
+      "title": "MITRE ATT&CK Technique Distribution",
+      "embeddableConfig": {
+        "vis": {
+          "type": "bar",
+          "aggs": [
+            { "id": "1", "type": "count", "schema": "metric" },
+            { "id": "2", "type": "terms", "schema": "segment",
+              "params": { "field": "mitre_tech", "size": 10 } }
+          ]
+        }
+      }
+    }
+  ],
+  "optionsJSON": "{\"hidePanelTitles\":false,\"useMargins\":true}",
+  "version": 1,
+  "kibanaSavedObjectMeta": {
+    "searchSourceJSON": "{\"query\":{\"language\":\"kuery\",\"query\":\"\"},\"filter\":[]}"
+  }
+}
